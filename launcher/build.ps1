@@ -1,14 +1,14 @@
-# Builds tools\SimpleMarkdownEditor\SimpleMarkdownEditor.exe from Launcher.cs with the C# compiler
+# Builds HongMdEditor.exe from Launcher.cs with the C# compiler
 # that comes with Windows (.NET Framework 4). The page (static\) and its browser libraries (from the
 # repo's node_modules) are embedded, so the .exe alone is the whole editor: copy it to any Windows
-# PC with Edge or Chrome, nothing to install. Needs 'npm install' and 'npm run build:md-editor' first.
-#   powershell -ExecutionPolicy Bypass -File tools\SimpleMarkdownEditor\launcher\build.ps1
+# PC with Edge or Chrome, nothing to install. Needs 'npm install' and 'npm run build' first.
+#   powershell -ExecutionPolicy Bypass -File launcher\build.ps1
 $ErrorActionPreference = "Stop"
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $tool = Split-Path -Parent $here
-$repo = Split-Path -Parent (Split-Path -Parent $tool)
-$out = Join-Path $tool "SimpleMarkdownEditor.exe"
-$ico = Join-Path ([IO.Path]::GetTempPath()) "SimpleMarkdownEditor.ico"
+$repo = $tool
+$out = Join-Path $tool "HongMdEditor.exe"
+$ico = Join-Path ([IO.Path]::GetTempPath()) "HongMdEditor.ico"
 $csc = Join-Path $env:WINDIR "Microsoft.NET\Framework64\v4.0.30319\csc.exe"
 if (-not (Test-Path $csc)) { $csc = Join-Path $env:WINDIR "Microsoft.NET\Framework\v4.0.30319\csc.exe" }
 if (-not (Test-Path $csc)) { throw "The .NET Framework 4 C# compiler (csc.exe) was not found." }
@@ -79,13 +79,13 @@ foreach ($name in $libs.Keys) {
 $commit = ""; $dirty = $false
 try {
     $commit = (& git -C $repo rev-parse --short HEAD 2>$null)
-    if ($commit) { $dirty = [bool](& git -C $repo status --porcelain -- tools/SimpleMarkdownEditor/src tools/SimpleMarkdownEditor/static tools/SimpleMarkdownEditor/launcher src 2>$null) }
+    if ($commit) { $dirty = [bool](& git -C $repo status --porcelain -- src static launcher 2>$null) }
 } catch { $commit = "" }
-$info = Join-Path ([IO.Path]::GetTempPath()) "SimpleMarkdownEditor-build.json"
+$info = Join-Path ([IO.Path]::GetTempPath()) "HongMdEditor-build.json"
 $stamp = @{ commit = "$commit"; dirty = $dirty; built = (Get-Date -Format "yyyy-MM-dd HH:mm") } | ConvertTo-Json -Compress
 [IO.File]::WriteAllText($info, $stamp, (New-Object System.Text.UTF8Encoding $false))
 $resources += "/resource:$info,build.json"
-if (-not (Test-Path (Join-Path $tool "static\editor.js"))) { throw "Missing static\editor.js. Run 'npm run build:md-editor' in $repo first." }
+if (-not (Test-Path (Join-Path $tool "static\editor.js"))) { throw "Missing static\editor.js. Run 'npm run build' in $repo first." }
 
 # An editor window that is still open keeps the .exe in use, but Windows lets a running program
 # be renamed: move it aside, so the new build goes in its place and open windows keep working.

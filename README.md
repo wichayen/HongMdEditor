@@ -1,4 +1,4 @@
-# Simple Markdown Editor
+# HongMdEditor
 
 Edit Markdown files in a window that looks and works like Obsidian: a tab per note,
 **Live Preview** (the note is formatted as you type, and markup shows only where the cursor is),
@@ -14,7 +14,7 @@ Open [example.md](example.md) to see every feature.
 
 ## Standalone program (Windows)
 
-`SimpleMarkdownEditor.exe` is the whole editor in one file of about 5 MB: no Python, no Node,
+`HongMdEditor.exe` is the whole editor in one file of about 5 MB: no Python, no Node,
 nothing to install. Copy it to any Windows 10/11 PC with Edge or Chrome and double-click a
 `.md` file opened with it. The note opens in a window of its own (Edge or Chrome app mode, no
 browser tabs or address bar). Open another `.md` file while that window is open and it comes in
@@ -22,22 +22,26 @@ as a new tab of the same window, which comes to the front: one window for all yo
 program stops by itself shortly after its window is closed. Everything is drawn in the page, hdldiagram blocks too: the plugin's
 renderer is bundled into `static/editor.js`.
 
-Build it on a PC that has the repo, then copy the `.exe` wherever it is needed (it does not
-depend on the repo folder):
+Build it on a PC with Node.js and a clone of this repository, then copy the `.exe` wherever it
+is needed (it does not depend on the repository folder):
 
 ```powershell
-cd D:\hong\github\HDLDiagram; npm install; npm run build:md-editor
+git clone https://github.com/wichayen/HongMdEditor; cd HongMdEditor
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File D:\hong\github\HDLDiagram\tools\SimpleMarkdownEditor\launcher\build.ps1
+npm install; npm run build
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File launcher\build.ps1
 ```
 
 `build.ps1` uses the C# compiler that comes with Windows (.NET Framework 4) and embeds `static/`
 and the browser libraries (CodeMirror 6, markdown-it, DOMPurify, Mermaid, WaveDrom) from
 `node_modules`. Setting it as the app for `.md` files: [INSTALL.md](INSTALL.md).
 
-Command line: `SimpleMarkdownEditor.exe [note.md ...] [--port 8770] [--no-browser]`. Each file
+Command line: `HongMdEditor.exe [note.md ...] [--port 8770] [--no-browser]`. Each file
 opens in a tab; none is needed (Open asks). A file that does not exist yet opens empty and is
 created on the first save. With the window already open, the files go to it (the program
 started second stops at once). A busy port tries the next ones, then any free one.
@@ -64,7 +68,7 @@ time you come back to its tab. **⇄** swaps the sides.
 
 ## Compare versions (git diff)
 
-`SimpleMarkdownEditor.exe --diff OLD.md NEW.md [--names "old name" "new name"]` shows what
+`HongMdEditor.exe --diff OLD.md NEW.md [--names "old name" "new name"]` shows what
 changed between two versions of a note, read-only, in a tab (in the open window, if there is
 one). `editor.py` takes the same options:
 
@@ -100,7 +104,7 @@ copy of the old version once it returns) keeps the text it had.
 program:
 
 ```
-"<folder>\SimpleMarkdownEditor.exe" --diff %base %mine --names %bname %yname
+"<folder>\HongMdEditor.exe" --diff %base %mine --names %bname %yname
 ```
 
 **Diff** on a `.md` file (Explorer menu, log, commit dialog) then opens this view. Other files
@@ -109,20 +113,30 @@ keep TortoiseGit's own diff.
 **git difftool**:
 
 ```powershell
-git config --global difftool.mdview.cmd '"<folder>/SimpleMarkdownEditor.exe" --diff "$LOCAL" "$REMOTE"'
+git config --global difftool.mdview.cmd '"<folder>/HongMdEditor.exe" --diff "$LOCAL" "$REMOTE"'
 git difftool -t mdview -- note.md
 ```
 
 ## Development
 
 The editor page (`static/editor.js`) is built from `src/` and committed. After changing `src/`,
-rebuild it with `npm run build:md-editor` (it type-checks first), then rebuild the `.exe`.
+rebuild it with `npm run build` (it type-checks first), then rebuild the `.exe`. `npm test` runs
+the tests.
+
+hdldiagram blocks are drawn with the [HDLDiagram](https://github.com/wichayen/HDLDiagram) plugin's
+own code, the `hdldiagram` package in `package.json`, taken from GitHub at a release tag. To use a
+newer HDLDiagram, change the tag there and run `npm install`. `src/tinycalc/` and
+`src/tinygantt/gantt.ts` are copies of the [Hongdian](https://github.com/wichayen/Hongdian)
+plugin's (keep them the same), as are `src/hongdian/` for headings, captions and links.
+
+This editor was `tools/SimpleMarkdownEditor` in the HDLDiagram repository; its history came
+with it.
 
 `editor.py` is the same server for development, with only the Python standard library; it serves
 the page from `static/` and the libraries from `node_modules`, so changes show on a page reload:
 
 ```powershell
-python D:\hong\github\HDLDiagram\tools\SimpleMarkdownEditor\editor.py D:\notes\my-note.md D:\notes\other.md
+python editor.py D:\notes\my-note.md D:\notes\other.md
 ```
 
 Options: `--port 8770`, `--no-browser`, `--app` (own window; stops when it is closed). Stop with `Ctrl+C`.
@@ -143,7 +157,7 @@ Options: `--port 8770`, `--no-browser`, `--app` (own window; stops when it is cl
 | Formatting toolbar | Under the header: bold, italic, strikethrough, ==highlight==, inline code, link; heading 1–3; bullet, numbered and task list, quote, code block; **insert callout** (wraps the selected lines, or adds an empty `> [!note]`) and **insert table** (2 columns, a header and one row), each with its title or first header selected to type over. The other buttons are toggles: on plain text (the selection, or the word at the cursor) it adds the format, inside formatted text it takes it off, and it is lit while the cursor is in that format. Line buttons work on every selected line and switch between heading levels or list kinds. **⋮ → Formatting toolbar** hides it |
 | Typing | `Enter` continues a list, task or quote; `Tab` / `Shift+Tab` indent; `Ctrl+B` bold, `Ctrl+I` italic, `Ctrl+Shift+X` strikethrough, `Ctrl+Shift+H` highlight, `` Ctrl+` `` inline code, `Ctrl+K` link (all toggles); `Ctrl+Z` / `Ctrl+Y` undo and redo; `Ctrl+F` search and replace |
 | Commands | `Ctrl+P` opens the command palette: type part of a command's name and press `Enter` |
-| Version | **About SimpleMarkdownEditor (version)**, at the bottom of the **⋮** menu or in the command palette, shows the version, the commit the `.exe` was built from (noting changes not yet committed) and when it was built; run from `editor.py`, it shows the repo's current commit |
+| Version | **About HongMdEditor (version)**, at the bottom of the **⋮** menu or in the command palette, shows the version, the commit the `.exe` was built from (noting changes not yet committed) and when it was built; run from `editor.py`, it shows the repo's current commit |
 | Obsidian Markdown | Front matter (properties), `==highlight==`, `[[wiki links]]` (to other notes: shown, not followed), `![[image.png]]` and `![[image.png\|300]]`, `#tags`, `%%comments%%`, `> [!note] Title` callouts (`-` folded, `+` foldable), `- [ ]` tasks, tables, strikethrough |
 | hdldiagram toolbar | Hover an hdldiagram block: the toolbar at its bottom left, as in the Obsidian plugin, has **Edit**, **−**, the zoom (click for 100%), **+** and **fit to width**. Diagrams start fitted to the note's width (in Obsidian they start at 100%); zoomed in, a wide one scrolls sideways (drag its scrollbar). Each keeps its zoom while you edit the note |
 | Edit hdldiagram | Hover an hdldiagram block and press **Edit** in its toolbar (shown by itself, always, when the block has errors) to open the HDLDiagram editor over the note, as the Obsidian plugin does: code with autocomplete, live diagram, drag to place blocks. **Save** (or `Ctrl+S`) writes the code back into the block and saves the note, as `Ctrl+S` does in the note (a new note that has no file yet is saved with `Ctrl+S` afterwards); **Close** or a click outside closes it, asking first if there are unsaved changes |

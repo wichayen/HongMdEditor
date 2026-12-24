@@ -1,6 +1,6 @@
-# Installing the Simple Markdown Editor (Windows)
+# Installing the HongMdEditor (Windows)
 
-`SimpleMarkdownEditor.exe` is the whole editor in one file: no Python, no Node, no installer and
+`HongMdEditor.exe` is the whole editor in one file: no Python, no Node, no installer and
 no admin rights. Put it on a PC and make it the app for `.md` files, so double-clicking a note
 opens it in its own window.
 
@@ -12,21 +12,21 @@ Build it on a PC that has the repo and Node.js (once per update), then copy the 
 other PCs. The `.exe` is not in git (`.gitignore`).
 
 ```powershell
-cd D:\hong\github\HDLDiagram; git pull; npm install; npm run build:md-editor
+git pull; npm install; npm run build
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File D:\hong\github\HDLDiagram\tools\SimpleMarkdownEditor\launcher\build.ps1
+powershell -ExecutionPolicy Bypass -File launcher\build.ps1
 ```
 
-It prints `Built ...\tools\SimpleMarkdownEditor\SimpleMarkdownEditor.exe (5.1 MB)`. The build
+It prints `Built ...\HongMdEditor.exe (5.1 MB)`. The build
 uses the C# compiler that comes with Windows (.NET Framework 4) and puts the editor page and its
 libraries inside the `.exe`. Editor windows may stay open: a running copy is renamed to
-`SimpleMarkdownEditor.old.exe` (deleted by the next build), and notes opened afterwards use the new one.
+`HongMdEditor.old.exe` (deleted by the next build), and notes opened afterwards use the new one.
 
 ## 2. Put it on the PC
 
-Copy `SimpleMarkdownEditor.exe` to a folder of your own, for example `D:\tools\`. It needs no
+Copy `HongMdEditor.exe` to a folder of your own, for example `D:\tools\`. It needs no
 other file and writes nothing next to itself. A USB stick or network share also works, but a
 local folder starts faster.
 
@@ -37,7 +37,7 @@ another PC), click **More info → Run anyway**. Or before running it: right-cli
 ## 3. Open .md files with it
 
 1. In Explorer, right-click any `.md` file → **Open with** → **Choose another app**.
-2. Click **Choose an app on your PC** and select `SimpleMarkdownEditor.exe`.
+2. Click **Choose an app on your PC** and select `HongMdEditor.exe`.
 3. Choose **Always** to make it the default for `.md` files, or **Just once** to try it first.
 
 From now on, double-clicking a `.md` file opens it in the editor. With the editor's window
@@ -63,7 +63,7 @@ Build again (step 1) and copy the new `.exe` over the old one, with its windows 
 | The note opens in a normal browser tab, not its own window | Neither Edge nor Chrome was found in the usual install folders; the editor falls back to the default browser. Everything still works |
 | `build.ps1` "Missing ... Run 'npm install'" or "Missing static\editor.js" | Run step 1's first command in the repo folder |
 | `build.ps1` "cannot be loaded because running scripts is disabled" | Run it exactly as in step 1: `powershell -ExecutionPolicy Bypass -File ...` (this applies to that one run only) |
-| Nothing happens on double-click | Run it from PowerShell with the note, `& "D:\tools\SimpleMarkdownEditor.exe" D:\notes\note.md`, and look for a message box |
+| Nothing happens on double-click | Run it from PowerShell with the note, `& "D:\tools\HongMdEditor.exe" D:\notes\note.md`, and look for a message box |
 
 ## Security notes
 

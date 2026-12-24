@@ -1,16 +1,16 @@
-"""Simple Markdown editor: Markdown files in tabs, Obsidian-style preview.
+"""HongMdEditor: Markdown files in tabs, Obsidian-style preview.
 
-Standard library only, for development: SimpleMarkdownEditor.exe (launcher/Server.cs) is the same
+Standard library only, for development: HongMdEditor.exe (launcher/Server.cs) is the same
 server in one file, with no Python. The page (static/) renders everything in the browser:
 Markdown, Mermaid and WaveDrom with libraries from the repo's node_modules, and ```hdldiagram
 blocks with the plugin's own core bundled into static/editor.js, so they look exactly as they do
 in Obsidian.
 
 Usage (from anywhere):
-    python tools/SimpleMarkdownEditor/editor.py [note.md ...] [--port 8770] [--no-browser] [--app]
-    python tools/SimpleMarkdownEditor/editor.py --diff OLD NEW [--names OLD_NAME NEW_NAME]
+    python editor.py [note.md ...] [--port 8770] [--no-browser] [--app]
+    python editor.py --diff OLD NEW [--names OLD_NAME NEW_NAME]
 
---app is how SimpleMarkdownEditor.exe starts it (Windows "Open with"): the note opens in its
+--app is how HongMdEditor.exe starts it (Windows "Open with"): the note opens in its
 own browser window (Edge or Chrome app mode), and the server stops by itself once that window
 has been closed for a while.
 
@@ -46,9 +46,9 @@ def version_info() -> dict:
         except (OSError, subprocess.SubprocessError):
             return ""
     commit = git("rev-parse", "--short", "HEAD")
-    dirty = bool(commit and git("status", "--porcelain", "--", "src", "static", "launcher", "../../src"))
+    dirty = bool(commit and git("status", "--porcelain", "--", "src", "static", "launcher"))
     return {"kind": "source", "version": VERSION, "commit": commit, "dirty": dirty, "built": ""}
-REPO = HERE.parent.parent
+REPO = HERE
 STATIC = HERE / "static"
 NODE_MODULES = REPO / "node_modules"
 
@@ -286,7 +286,7 @@ class Inbox:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = f"SimpleMarkdownEditor/{VERSION}"
+    server_version = f"HongMdEditor/{VERSION}"
     port: int = 0
     last_seen = time.monotonic()  # last request from the page (--app exits when idle)
 
@@ -380,7 +380,7 @@ class Handler(BaseHTTPRequestHandler):
                 d = req.get("diff")
                 seq = Inbox.put([diff_item(d["old"], d["new"], d.get("names"))] if d else [file_item(str(p)) for p in req.get("files") or []])
                 # The window it opens in, to bring to the front.
-                return self._json({"ok": True, "app": "SimpleMarkdownEditor", "title": Inbox.taken_by(seq)})
+                return self._json({"ok": True, "app": "HongMdEditor", "title": Inbox.taken_by(seq)})
             if path == "/api/read":
                 return self._json(open_doc(doc)) if doc else self._json({"error": "No file"})
             if path == "/api/open":
@@ -457,7 +457,7 @@ def fail(message: str, gui: bool) -> None:
 
             root = tk.Tk()
             root.withdraw()
-            messagebox.showerror("Simple Markdown Editor", message)
+            messagebox.showerror("HongMdEditor", message)
             root.destroy()
         except Exception:
             pass
@@ -465,7 +465,7 @@ def fail(message: str, gui: bool) -> None:
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Simple Markdown editor with an Obsidian-style preview")
+    ap = argparse.ArgumentParser(description="HongMdEditor with an Obsidian-style preview")
     ap.add_argument("files", nargs="*", help="Markdown files to open, each in a tab (created on first save if missing)")
     ap.add_argument("--port", type=int, default=8770, help="port on 127.0.0.1 (default 8770, 0 = any free port)")
     ap.add_argument("--no-browser", action="store_true", help="do not open a browser window")
@@ -478,7 +478,7 @@ def main() -> None:
     if missing:
         fail(f"Missing browser libraries ({', '.join(missing)}). Run 'npm install' in {REPO} first.", args.app)
     if not (STATIC / "editor.js").is_file():
-        fail(f"Missing static/editor.js. Run 'npm install' and 'npm run build:md-editor' in {REPO} first.", args.app)
+        fail(f"Missing static/editor.js. Run 'npm install' and 'npm run build' in {REPO} first.", args.app)
 
     # What the window opens first, in tabs.
     if args.diff:

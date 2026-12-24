@@ -1,4 +1,4 @@
-// SimpleMarkdownEditor.exe: the whole Simple Markdown editor in one Windows program, with no
+// HongMdEditor.exe: the whole HongMdEditor in one Windows program, with no
 // Python, Node or install. It is a small HTTP server on 127.0.0.1 (the same routes as editor.py)
 // with the page and its libraries embedded, and it opens the page in an Edge or Chrome app window.
 // Everything is drawn in the page, hdldiagram blocks too (the plugin's core is in editor.js).
@@ -6,10 +6,10 @@
 // One window for everything: started again while its window is open, the program hands the
 // files (or the diff) to that window, where they open as tabs, and stops.
 //
-// Usage: SimpleMarkdownEditor.exe [note.md ...] [--port 8770] [--no-browser]
-//        SimpleMarkdownEditor.exe --diff old.md new.md [--names "old name" "new name"]
+// Usage: HongMdEditor.exe [note.md ...] [--port 8770] [--no-browser]
+//        HongMdEditor.exe --diff old.md new.md [--names "old name" "new name"]
 // Build (C# 5 and .NET Framework 4, which come with Windows):
-//   powershell -ExecutionPolicy Bypass -File tools\SimpleMarkdownEditor\launcher\build.ps1
+//   powershell -ExecutionPolicy Bypass -File launcher\build.ps1
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -24,13 +24,13 @@ using System.Threading;
 using System.Web.Script.Serialization;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("Simple Markdown Editor")]
-[assembly: AssemblyProduct("Simple Markdown Editor")]
+[assembly: AssemblyTitle("HongMdEditor")]
+[assembly: AssemblyProduct("HongMdEditor")]
 [assembly: AssemblyVersion("2.0.0.0")]
 
 static class App
 {
-    const string Title = "Simple Markdown Editor";
+    const string Title = "HongMdEditor";
 
     // Header every API POST must carry. Browsers will not send a custom header cross-origin
     // without a CORS preflight, which this server never approves, so other web pages cannot
@@ -85,7 +85,7 @@ static class App
     static readonly Dictionary<string, Win> Windows = new Dictionary<string, Win>();
 
     // Where the running program writes its port, for the next start to find it.
-    static readonly string PortFile = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "SimpleMarkdownEditor.port");
+    static readonly string PortFile = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "HongMdEditor.port");
     static int port;
     static long lastSeen = DateTime.UtcNow.Ticks; // last request from the page
 
@@ -483,7 +483,7 @@ static class App
             if (list != null) foreach (object f in list) items.Add(FileItem(Convert.ToString(f)));
             long seq = PutInbox(items);
             // The window it opens in, to bring to the front.
-            return Json(Obj("ok", true, "app", "SimpleMarkdownEditor", "title", TakenBy(seq)));
+            return Json(Obj("ok", true, "app", "HongMdEditor", "title", TakenBy(seq)));
         }
         lock (Gate)
         {
@@ -726,7 +726,7 @@ static class App
             using (var res = (HttpWebResponse)http.GetResponse())
             using (var r = new StreamReader(res.GetResponseStream(), Utf8)) reply = r.ReadToEnd();
             var j = new JavaScriptSerializer().DeserializeObject(reply) as Dictionary<string, object>;
-            if (j == null || !Truthy(Get(j, "ok")) || Convert.ToString(Get(j, "app")) != "SimpleMarkdownEditor") return false;
+            if (j == null || !Truthy(Get(j, "ok")) || Convert.ToString(Get(j, "app")) != "HongMdEditor") return false;
             FrontWindow(Convert.ToString(Get(j, "title") ?? ""));
             return true;
         }

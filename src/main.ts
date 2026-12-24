@@ -1,4 +1,4 @@
-// Simple Markdown editor: one file in an Obsidian-like window.
+// HongMdEditor: one file in an Obsidian-like window.
 //   Editing view = Live Preview (livePreview.ts), or Source mode; Reading view = markdown.js.
 //   Saves by itself a moment after you stop typing, like Obsidian (a new note asks for a file once).
 //   Ctrl+P command palette, Ctrl+E reading / editing, Ctrl+O open, Ctrl+N new, Ctrl+S save now.
@@ -30,10 +30,10 @@ import {
   toggleLine,
   toggleLink,
 } from "./format";
-import { BlockRef, findBlock, replaceBlock } from "../../../src/noteBlock";
+import { BlockRef, findBlock, replaceBlock } from "hdldiagram/src/noteBlock";
 import type { HdlReply } from "./globals";
-import { editorLibrary, editorRender } from "../../../src/core/editorApi";
-import { editorDocument, examples } from "../../../src/editorPage";
+import { editorLibrary, editorRender } from "hdldiagram/src/core/editorApi";
+import { editorDocument, examples } from "hdldiagram/src/editorPage";
 import { type Heading, LINK_RE, NUMBER_EVENT, blockIdOf, blockLines, findHeading, findHeadingIndex, frontMatterEnd, headingRenames, headingsRenamed, linkFound, linkText, mdTarget, noteHeadings, targetPart } from "./links";
 import { OtherNoteLinks } from "./hongdian/otherNotes";
 import { type Caption, DEFAULT_LABELS, addCaption, addCaptionLink, captionEdits, captionLinkEdits, newCaptionId, parseLabels } from "./hongdian/captions";
@@ -1868,7 +1868,7 @@ const commands: Command[] = [
     checked: () => flag("other-links", true),
   },
   { id: "theme", name: "Toggle light / dark theme", run: () => setTheme(!isDark()), anyTab: true },
-  { id: "about", name: "About SimpleMarkdownEditor (version)", run: () => void about(), anyTab: true },
+  { id: "about", name: "About HongMdEditor (version)", run: () => void about(), anyTab: true },
   { id: "search", name: "Search in this note", keys: "Ctrl+F", run: () => (setMode("editing"), openSearchPanel(view)) },
   { id: "html", name: "Export as HTML…", run: () => void exportHtml() },
   { id: "docx", name: "Export as Word (.docx)…", run: () => openWordExport(status, () => void exportDocx()) },
@@ -1887,9 +1887,9 @@ async function about() {
   }
   const commit = i.commit ? i.commit + (i.dirty ? " (plus changes not committed)" : "") : "unknown";
   const lines = [
-    `SimpleMarkdownEditor ${i.version ?? ""}`.trim(),
+    `HongMdEditor ${i.version ?? ""}`.trim(),
     "",
-    i.kind === "source" ? "Running from source (editor.py)." : "Program: SimpleMarkdownEditor.exe",
+    i.kind === "source" ? "Running from source (editor.py)." : "Program: HongMdEditor.exe",
     `Commit: ${commit}`,
   ];
   if (i.built) lines.push(`Built: ${i.built}`);

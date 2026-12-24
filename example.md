@@ -1,9 +1,9 @@
 ---
-title: Simple Markdown Editor example
+title: HongMdEditor example
 tags: demo
 ---
 
-# Simple Markdown Editor
+# HongMdEditor
 
 One file, Obsidian-style preview. Text can be **bold**, *italic*, ~~struck~~, ==highlighted== or `code`, with #tags, [links](https://obsidian.md) and [[wiki links|wiki links]] (shown, not followed). %%This comment is hidden in the preview.%%
 

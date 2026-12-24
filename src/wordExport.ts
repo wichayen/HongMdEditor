@@ -219,7 +219,7 @@ export async function buildDocx(box: HTMLElement, title: string, images: Record<
   const titleLine = !tpl || tpl.hasTitle ? [new Paragraph({ heading: HeadingLevel.TITLE, alignment: AlignmentType.LEFT, children: [new TextRun(title)] })] : [];
   const p = tpl?.page;
   const doc = new Document({
-    creator: "SimpleMarkdownEditor",
+    creator: "HongMdEditor",
     title,
     ...(tpl
       ? { externalStyles: patchStyles(tpl.styles, changedLook()), ...(tpl.numbering ? { externalNumbering: tpl.numbering } : {}) }

@@ -1,0 +1,35 @@
+{
+  "name": "hongmdeditor",
+  "version": "1.0.0",
+  "description": "HongMdEditor: an Obsidian-style Markdown editor in a browser window, or one Windows .exe",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p . && node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "tsx --test tests/*.test.ts",
+    "exe": "powershell -ExecutionPolicy Bypass -File launcher/build.ps1"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "@lezer/markdown": "^1.8.3",
+    "@types/node": "^22.0.0",
+    "docx": "^9.19.0",
+    "dompurify": "^3.5.1",
+    "esbuild": "^0.24.0",
+    "fflate": "^0.8.4",
+    "hdldiagram": "github:wichayen/HDLDiagram#0.5.10",
+    "markdown-it": "^15.1.0",
+    "mermaid": "^13.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "wavedrom": "^3.11.1"
+  }
+}
